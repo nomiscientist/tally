@@ -8,6 +8,7 @@ Usage:
     tally --help-config                     # Show detailed config documentation
 """
 
+import utils.session
 import argparse
 import os
 import shutil
@@ -378,7 +379,8 @@ merchants_file: config/merchants.rules
 STARTER_MERCHANTS = '''# Tally Merchant Rules
 #
 # Expression-based rules for categorizing transactions.
-# First match wins (file order).
+# All matching rules are evaluated. Most specific sets category.
+# Tags are collected from ALL matching rules.
 #
 # Match expressions:
 #   contains("X")     - Case-insensitive substring match
